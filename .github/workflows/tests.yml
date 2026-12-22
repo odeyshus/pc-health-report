@@ -1,0 +1,28 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pester:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The tests are written for Pester 3.4, the version that ships with Windows.
+      # GitHub's runner has a newer Pester, so pin 3.4.0 to match a real Windows PC.
+      - name: Install Pester 3.4.0
+        shell: powershell
+        run: Install-Module Pester -RequiredVersion 3.4.0 -Force -SkipPublisherCheck -Scope CurrentUser
+
+      - name: Run tests (Windows PowerShell 5.1)
+        shell: powershell
+        run: |
+          Import-Module Pester -RequiredVersion 3.4.0
+          $result = Invoke-Pester .\tests -PassThru
+          if ($result.FailedCount -gt 0) { exit 1 }
