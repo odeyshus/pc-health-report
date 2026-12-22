@@ -135,6 +135,12 @@ Passed: 33 Failed: 0 Skipped: 0 Pending: 0 Inconclusive: 0
 - **One computer, no alerts.** It checks the PC it runs on and writes a report. It doesn't collect results from many machines or send emails. The exit code is the hook for a tool that does.
 - **Local fixed drives only**, not USB or network drives.
 
+## Contributing
+
+Contributions are welcome: bug reports, new check ideas, test results from Windows 10 or Windows Server, and doc fixes. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to make a change and the ground rules (read-only, nothing to install, tests for every case).
+
+[Open an issue](https://github.com/odeyshus/pc-health-report/issues/new) · [See open issues](https://github.com/odeyshus/pc-health-report/issues)
+
 ## License
 
 [MIT](LICENSE)
