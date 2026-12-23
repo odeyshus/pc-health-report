@@ -11,7 +11,7 @@ Most PC trouble that reaches a helpdesk was visible days earlier. A disk fills u
 - **Read-only, always.** The script only asks Windows questions. It never changes settings, restarts services or deletes anything, so it's safe to run unattended on a schedule.
 - **Nothing to install.** It uses only Windows PowerShell 5.1 and the commands that ship with Windows 11. No modules, no downloads, no administrator rights.
 - **A check that can't run says so.** If Windows refuses an answer, for example because another antivirus has replaced Defender, that check reports **COULD NOT CHECK** with the reason. The other checks still run, and the script never crashes or asks for admin.
-- **Numbers for machines, sentences for people.** The report is a short table anyone can read. The exit code follows the Nagios plugin convention, so Task Scheduler or a monitoring system can act on it.
+- **A plain report and a standard exit code.** The report is a short table anyone can read. The exit code follows the Nagios plugin convention, so Task Scheduler or a monitoring system can act on it.
 - **Private by default.** The report contains no computer name, user name or account details, so it's safe to paste into a ticket.
 
 See [docs/scheduling.md](docs/scheduling.md) to run it automatically with Task Scheduler.
@@ -69,7 +69,7 @@ PC Health Report - 2026-12-22 09:28
 Overall: PROBLEM - something needs fixing (exit code 2)
 ```
 
-The PROBLEM was real. The critical event was *Kernel-Power 41*: the PC had restarted the day before without shutting down cleanly (a crash or a loss of power). Windows logged it, but nobody would have noticed without a check like this.
+The PROBLEM was real. The critical event was *Kernel-Power 41*: the PC had restarted the day before without shutting down cleanly (a crash or a loss of power). Windows logged it but showed nothing on screen.
 
 ## How it works
 
@@ -83,7 +83,7 @@ The script has three layers:
 2. **Judge.** One function per check compares the facts with `$Limits` and returns a result: name, status and a one-line detail.
 3. **Report.** The results are printed as a table with an overall line, and the script exits with the code for the most serious status.
 
-Keeping gathering apart from judging is what makes the tool testable. The tests replace only the gather functions with fake data.
+Because gathering is kept apart from judging, the tests can swap in fake data for the gather functions and leave the rest untouched.
 
 ## Error handling
 
