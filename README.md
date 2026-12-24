@@ -131,7 +131,7 @@ Passed: 33 Failed: 0 Skipped: 0 Pending: 0 Inconclusive: 0
 
 - **Windows only.** Built and tested on Windows 11 with PowerShell 5.1. Windows 10 and Windows Server 2016 or later should work but are untested.
 - **Third-party antivirus.** If another antivirus is installed, Defender may be off by design. The tool reports that as PROBLEM or COULD NOT CHECK, so you may want to adjust it for that PC.
-- **The event log check counts errors.** It doesn't judge which ones matter. Some harmless errors appear on most PCs, so the warning limit is more than 10 a day.
+- **The event log check counts errors.** It doesn't judge which ones matter. Some harmless errors appear on most PCs, so the warning limit is more than 10 a day. Even so, on the PC it was built on a normal restart logged 12 start-up errors, which gives WARNING for the next 24 hours, and an unclean shutdown (Kernel-Power 41) gives PROBLEM for 24 hours. Whether those levels are right is an open question in the issues.
 - **One computer, no alerts.** It checks the PC it runs on and writes a report. It doesn't collect results from many machines or send emails. The exit code is the hook for a tool that does.
 - **Local fixed drives only**, not USB or network drives.
 
