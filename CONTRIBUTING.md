@@ -21,8 +21,11 @@ Thanks for helping! Bug reports, ideas and pull requests are all welcome, includ
 3. Run the tests in Windows PowerShell 5.1 from the project folder:
 
    ```powershell
+   Import-Module Pester -RequiredVersion 3.4.0
    Invoke-Pester .\tests
    ```
+
+   The tests need Pester 3.4.0, which comes with Windows. The first line stops PowerShell loading a newer version if you have one.
 
    All tests must pass. They use fake data, so they should pass on any Windows PC.
 4. Open a pull request saying what you changed and why. The [Tests workflow](.github/workflows/tests.yml) runs automatically on it.

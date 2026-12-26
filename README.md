@@ -112,6 +112,7 @@ There are 33 tests. Every test uses fake data, so the results never depend on th
 Run them locally from the project folder:
 
 ```powershell
+Import-Module Pester -RequiredVersion 3.4.0
 Invoke-Pester .\tests
 ```
 
@@ -120,12 +121,15 @@ Tests completed in 3.53s
 Passed: 33 Failed: 0 Skipped: 0 Pending: 0 Inconclusive: 0
 ```
 
+The first line matters if you have also installed a newer Pester. PowerShell loads the newest version by default, and these tests fail in Pester 6.
+
 ## What broke and how I fixed it
 
 - **A test failed with COULD NOT CHECK when it should have been FINE.** I was testing the case where `Get-WinEvent` finds no events. I first checked that the real error and my fake error had the same ID, and they did. So the code wasn't wrong; the test setup was. In Pester 3.4, a mock set up inside one test stays active for the rest of its `Describe` block, and also inside any `Context` in it. An earlier test's fake "Access is denied" was still replacing the function I wanted to test. Moving the test into its own `Describe` fixed it.
 - **`1..0` counts down in PowerShell.** My helper for making fake events used `1..$Count`. With a count of 0, PowerShell gives `1, 0`, not nothing, so "zero critical events" would have made one. I caught it before running the tests and replaced it with a plain `for` loop.
 - **Task Scheduler skips tasks on battery by default.** I found this while setting up the midday trigger for laptops: the default settings only start a task on mains power. Someone working unplugged all day would never have been checked, and nothing would have said so. The task now uses `-AllowStartIfOnBatteries -DontStopIfGoingOnBatteries`.
 - **The first real run said PROBLEM.** Before blaming the code, I looked at the events themselves. It was a real unexpected shutdown from the day before, so the tool was right.
+- **All 33 tests failed on a PC where they used to pass.** The errors said commands such as `Get-DiskData` didn't exist, but the script hadn't changed. The PC had both Pester 3.4.0 and 6.3.0 installed, and `Invoke-Pester` had loaded 6.3.0. With 3.4.0 loaded, all 33 passed. The test instructions now load 3.4.0 first, as the GitHub workflow already did.
 
 ## Known limitations
 
